@@ -17,6 +17,7 @@
     "test": "tsx cli.ts --fetch-test-artifacts && pnpm run -r \"/^test:.*/\"",
     "test-ci": "tsx cli.ts --fetch-test-artifacts && pnpm run --aggregate-output -r --no-bail --report-summary \"/test:.*/\"",
     "check:types": "tsx scripts/check-types.ts",
+    "check:starters": "tsx cli.ts --fetch-test-artifacts && tsx scripts/check-starters.ts",
     "check:size": "tsx scripts/check-size.ts",
     "check:jsr": "tsx scripts/check-jsr.ts",
     "check:gates": "tsx --test scripts/gates.test.ts",

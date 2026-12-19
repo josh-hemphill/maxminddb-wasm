@@ -1,0 +1,15 @@
+{
+  "name": "geoip-bun-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "check": "tsc --noEmit -p tsconfig.json && bun test"
+  },
+  "dependencies": { "maxminddb-wasm": "workspace:*" },
+  "optionalDependencies": { "bun": "1.4.2" },
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "typescript": "5.9.3"
+  }
+}

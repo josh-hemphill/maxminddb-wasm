@@ -84,32 +84,12 @@ const maxmind = new Maxmind(dbFile);
 const result = maxmind.lookup_city('8.8.8.8');
 ```
 
-### Cloudflare Workers
+### Cloudflare Workers and Bun
 
-```ts
-import init, { Maxmind } from 'maxminddb-wasm/browser';
-import wasmModule from 'maxminddb-wasm/browser/index_bg.wasm';
-
-export default {
-  async fetch(request, env) {
-    await init({ module_or_path: wasmModule });
-    const maxmind = new Maxmind(new Uint8Array(env.MAXMIND_DB));
-    const ip = request.headers.get('cf-connecting-ip');
-    const result = maxmind.lookup_city(ip);
-    return new Response(JSON.stringify(result));
-  }
-};
-```
-
-### Bun
-
-```ts
-import { Maxmind } from 'maxminddb-wasm/node-module';
-
-const dbFile = await Bun.file('./GeoLite2-City.mmdb').arrayBuffer();
-const maxmind = new Maxmind(new Uint8Array(dbFile));
-const result = maxmind.lookup_city('8.8.8.8');
-```
+Run the [local starter examples](https://github.com/josh-hemphill/maxminddb-wasm/tree/dev/examples)
+with a pinned test database. The Workers handler uses a compiled WASM module
+and local R2. The Bun handler reads a local file. Both serve `GET /?ip=...`
+and reuse the reader across requests.
 
 ## Typed GeoLite2 lookups
 

@@ -12,6 +12,8 @@ const root = mkdtempSync(join(tmpdir(), 'maxmind-consumer-'))
 try {
 	const archive = join(root, 'package.tgz')
 	execFileSync('pnpm', ['pack', '--out', archive], { stdio: 'inherit' })
+	const filesInPack = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' })
+	assert.doesNotMatch(filesInPack, /\/(?:\.env|\.dev\.vars)|\.(?:mmdb|pem|key)$/im)
 	const pkg = join(root, 'node_modules/maxminddb-wasm')
 	mkdirSync(pkg, { recursive: true })
 	execFileSync('tar', ['-xzf', archive, '--strip-components=1', '-C', pkg])
