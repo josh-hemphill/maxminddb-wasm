@@ -6,6 +6,10 @@ on:
       - 'v*'
   workflow_dispatch:
     inputs:
+      jsr_only:
+        description: Retry JSR without changing npm or the GitHub release
+        type: boolean
+        default: false
       tag:
         description: Tag to publish (e.g. v2.2.0). Defaults to the current ref.
         required: false
@@ -46,6 +50,7 @@ jobs:
       # token blocks the trusted-publisher OIDC exchange (ENEEDAUTH / 404).
 
       - name: Ensure npm CLI for trusted publishing
+        if: ${{ !inputs.jsr_only }}
         run: |
           npm install -g 'npm@^11.5.1'
           npm --version
@@ -57,6 +62,7 @@ jobs:
           path: .
 
       - name: Changelog
+        if: ${{ !inputs.jsr_only }}
         continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
@@ -69,13 +75,17 @@ jobs:
           pnpm dlx changelogithub --draft --to "$RELEASE_TAG"
 
       - name: Publish npm
+        if: ${{ !inputs.jsr_only }}
         # Trusted publisher OIDC — do not set NODE_AUTH_TOKEN / NPM_TOKEN.
-        run: pnpm publish-ci ${{ inputs.tag || github.ref_name }} --npm-only
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: pnpm publish-ci "$RELEASE_TAG" --npm-only
 
       - name: Publish JSR
         # OIDC uses the user who triggered the workflow. If JSR is set to
         # "restrict publishing to scope members" (default), that user must
         # be a member of @josh-hemphill, or set the JSR_TOKEN secret.
-        run: pnpm publish-ci ${{ inputs.tag || github.ref_name }} --jsr-only
+        run: pnpm publish-ci "$RELEASE_TAG" --jsr-only
         env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
           JSR_TOKEN: ${{ secrets.JSR_TOKEN }}

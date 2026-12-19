@@ -74,6 +74,7 @@ jobs:
           pnpm check:types
           pnpm check:starters
           pnpm check:gates
+          pnpm exec tsx --test scripts/publish-ci.test.ts
 
       - name: Compare WASM against original and immediate bases
         env:
