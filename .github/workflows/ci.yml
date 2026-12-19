@@ -71,6 +71,7 @@ jobs:
           pnpm test-ci
           pnpm exec tsx scripts/check-tests.ts
           pnpm check:jsr
+          pnpm check:types
           pnpm check:gates
 
       - name: Compare WASM against original and immediate bases

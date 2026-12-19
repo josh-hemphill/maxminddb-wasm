@@ -111,6 +111,40 @@ const maxmind = new Maxmind(new Uint8Array(dbFile));
 const result = maxmind.lookup_city('8.8.8.8');
 ```
 
+## Typed GeoLite2 lookups
+
+Some database records contain explicit `null` values. Use the GeoLite2 types
+to account for both missing and null fields, including nested records.
+The existing method signatures and response interfaces remain available.
+
+| Method | Nullable result type | Example field |
+|---|---|---|
+| `lookup_city` | `GeoLite2City` | `row.location?.time_zone` |
+| `lookup_country` | `GeoLite2Country` | `row.country?.iso_code` |
+| `lookup_isp` | `GeoLite2ASN` | `row.asn?.as_num` |
+
+`GeoLite2ASN` represents the full ISP lookup result. `AsnResponse` describes
+the nested autonomous system. Localized names are objects keyed by language.
+
+Use a projection to derive your own schema from decoded fields. The callback
+controls the output type. It does not decode additional MMDB fields.
+
+```ts
+import type { GeoLite2City, GeoLite2Projection, Maxmind } from 'maxminddb-wasm'
+
+function project<Row, Output>(row: Row, select: GeoLite2Projection<Row, Output>): Output {
+    return select(row)
+}
+
+function region(reader: Maxmind, ip: string) {
+    const city: GeoLite2City = reader.lookup_city(ip)
+    return project(city, row => ({
+        country: row.country?.iso_code ?? 'unknown',
+        name: row.city?.names?.en ?? null,
+    }))
+}
+```
+
 ## API Reference
 
 ### `Maxmind` Class

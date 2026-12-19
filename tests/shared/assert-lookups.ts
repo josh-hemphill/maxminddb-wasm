@@ -1,38 +1,7 @@
 import { LOOKUP_ERRORS, LOOKUP_FIXTURES } from '../fixtures.ts'
+import type { Maxmind as Reader } from '../../bundler/index.js'
 
-type CityLookup = {
-	location?: { time_zone?: string }
-	country?: { iso_code?: string }
-}
-
-type CountryLookup = {
-	continent?: { code?: string }
-	country?: { iso_code?: string }
-}
-
-type IspLookup = {
-	asn?: { as_num?: number; as_organization?: string }
-}
-
-type PrefixLookup = {
-	city: CityLookup
-	prefix_length: number
-}
-
-type IspPrefixLookup = {
-	isp: IspLookup
-	prefix_length: number
-}
-
-export type RuntimeMaxmind = {
-	lookup_city(ip: string): CityLookup
-	lookup_country(ip: string): CountryLookup
-	lookup_isp(ip: string): IspLookup
-	lookup_prefix(ip: string): PrefixLookup
-	lookup_isp_prefix(ip: string): IspPrefixLookup
-	free(): void
-	metadata: { languages?: string[]; database_type?: string }
-}
+export type RuntimeMaxmind = Reader
 
 const fail = (message: string): never => {
 	throw new Error(message)

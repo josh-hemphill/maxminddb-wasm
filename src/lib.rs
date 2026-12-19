@@ -16,9 +16,9 @@ static ALLOCATOR: talc::wasm::WasmDynamicTalc = talc::wasm::new_wasm_dynamic_all
 ///
 /// @example
 /// ```js
-/// const metadata = maxmind.getMetadata();
-/// console.log(metadata.databaseType); // "GeoIP2-City"
-/// console.log(metadata.buildEpoch); // 1234567890
+/// const metadata = maxmind.metadata;
+/// console.log(metadata.database_type); // "GeoIP2-City"
+/// console.log(metadata.build_epoch); // 1234567890
 /// ```
 #[derive(Serialize, Tsify)]
 #[tsify(into_wasm_abi)]
@@ -114,7 +114,7 @@ pub struct LocationRecord {
 /// ```js
 /// const response = maxmind.lookup_city("8.8.8.8");
 /// console.log(response.city?.names?.en); // "Mountain View"
-/// console.log(response.country?.isoCode); // "US"
+/// console.log(response.country?.iso_code); // "US"
 /// console.log(response.location?.latitude); // 37.4223
 /// ```
 #[derive(Serialize, Tsify)]
@@ -419,7 +419,7 @@ impl Maxmind {
     /// ```js
     /// const response = maxmind.lookup_city("8.8.8.8");
     /// console.log(response.city?.names?.en); // "Mountain View"
-    /// console.log(response.country?.isoCode); // "US"
+    /// console.log(response.country?.iso_code); // "US"
     /// ```
     #[wasm_bindgen(return_description = "City-level geolocation data for the IP address")]
     pub fn lookup_city(
@@ -471,8 +471,8 @@ impl Maxmind {
     /// @example
     /// ```js
     /// const response = maxmind.lookup_prefix("8.8.8.8");
-    /// console.log(response.city?.names?.en); // "Mountain View"
-    /// console.log(response.prefixLength); // 24
+    /// console.log(response.city.city?.names?.en); // "Mountain View"
+    /// console.log(response.prefix_length); // 24
     /// ```
     #[wasm_bindgen(return_description = "City-level geolocation data and network prefix length")]
     pub fn lookup_prefix(
@@ -494,7 +494,7 @@ impl Maxmind {
     /// ```js
     /// const response = maxmind.lookup_isp_prefix("8.8.8.8");
     /// console.log(response.isp?.asn?.as_num);
-    /// console.log(response.prefixLength);
+    /// console.log(response.prefix_length);
     /// ```
     #[wasm_bindgen(return_description = "ISP / ASN data and network prefix length")]
     pub fn lookup_isp_prefix(
@@ -513,9 +513,9 @@ impl Maxmind {
     ///
     /// @example
     /// ```js
-    /// const metadata = maxmind.getMetadata();
-    /// console.log(metadata.databaseType); // "GeoIP2-City"
-    /// console.log(metadata.buildEpoch); // 1234567890
+    /// const metadata = maxmind.metadata;
+    /// console.log(metadata.database_type); // "GeoIP2-City"
+    /// console.log(metadata.build_epoch); // 1234567890
     /// ```
     #[wasm_bindgen(getter = metadata, return_description = "Metadata about the loaded database")]
     pub fn get_metadata(&self) -> Result<Metadata, JsError> {
@@ -563,3 +563,6 @@ mod tests {
         assert!(miss.decode::<geoip2::City>().unwrap().is_none());
     }
 }
+
+#[wasm_bindgen(typescript_custom_section)]
+const GEOLITE2_TYPES: &str = include_str!("geolite2.d.ts");
