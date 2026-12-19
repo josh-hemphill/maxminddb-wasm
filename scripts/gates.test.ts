@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { test } from 'node:test'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -79,4 +80,18 @@ test('JSR staging rejects incomplete packages', t => {
 		assert.throws(() => checkJsr(dir))
 		cpSync(file, join(dir, file))
 	}
+})
+
+test('badges use runtime suites only, even when an example shares a name', t => {
+	const cwd = mkdtempSync(join(tmpdir(), 'badge-test-'))
+	t.after(() => rmSync(cwd, {recursive: true, force: true}))
+	cpSync('.github/badges/logos.json', join(cwd, '.github/badges/logos.json'))
+	const executionStatus = Object.fromEntries(suites.map(name => [join(cwd, 'tests', name), {status: 'passed'}]))
+	for (const name of ['bun', 'cloudflare-workers']) {
+		executionStatus[join(cwd, 'examples', name)] = {status: 'skipped'}
+	}
+	writeFileSync(join(cwd, 'pnpm-exec-summary.json'), JSON.stringify({executionStatus}))
+	execFileSync(process.execPath, ['--import', import.meta.resolve('tsx'), resolve('scripts/make-badges.ts')], {cwd})
+	const rows = readFileSync(join(cwd, 'test-results.txt'), 'utf8').trim().split('\n').slice(4)
+	assert.deepEqual(rows, suites.map(name => `| ${name} | ✅ pass |`))
 })

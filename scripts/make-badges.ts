@@ -1,13 +1,16 @@
 import 'zx/globals';
 import { makeBadge } from 'badge-maker'
+import { suites } from './gates.ts'
 const testSummary = fs.readJsonSync('./pnpm-exec-summary.json') as typeof import('../pnpm-exec-summary.json');
 const logos = fs.readJsonSync('./.github/badges/logos.json') as typeof import('../.github/badges/logos.json');
 const degraded: string[] = [];
 let comment = '### Test Results\n\n';
 comment += '| Test Suite | Status |\n';
 comment += '|------------|---------|\n';
-Object.entries(testSummary.executionStatus).map(([name, status]) => {
-	const label = name.split(path.sep).pop();
+// pnpm also reports skipped workspaces, including examples/bun.
+suites.map(label => {
+	const status = testSummary.executionStatus[path.resolve('tests', label)]
+	if (!status) throw new Error(`Missing test result for ${label}`)
 	const simpleStatus = status.status === 'passed' ? 'pass' :
 		status.status === 'skipped' ? 'skip' :
 			status.status === 'failure' ? 'fail' :
