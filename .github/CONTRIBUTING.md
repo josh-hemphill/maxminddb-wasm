@@ -58,12 +58,12 @@ Provide more context by answering these questions:
 
   - **Can you reproduce the problem in [a sandbox](https://codepen.io)?**
   - **Did the problem start happening recently** or was this always a problem?
-  - If the problem started happening recently, **can you reproduce the problem in an older version?** What's the most recent version in which the problem doesn't happen? You can download older versions from NPM or Deno.
+  - If the problem started happening recently, **can you reproduce the problem in an older version?** What's the most recent version in which the problem doesn't happen? You can download older versions from NPM.
   - **Can you reliably reproduce the issue?** If not, provide details about how often the problem happens and under which conditions it normally happens.
 
 Include details about your configuration and environment:
 
-  - **Which version are you using?** You can get the exact version by looking in your `package.json` or in your Deno import.
+  - **Which version are you using?** You can get the exact version by looking in your `package.json`.
   - **What's the name and version of the OS you're using**?
   - **Which other packages do you have installed?**
 
@@ -87,7 +87,7 @@ Enhancement suggestions are tracked as [GitHub issues](https://guides.github.com
   - **Describe the current behavior** and **explain which behavior you expected to see instead** and why.
   - **Explain why this enhancement would be useful** to most users and isn't something that can or should be implemented as a separate package.
   - **List some other places this exists.**
-  - **Which version are you using?** You can get the exact version by looking in your `package.json` or in your Deno import.
+  - **Which version are you using?** You can get the exact version by looking in your `package.json`.
   - **Specify the name and version of the platform you're using.**
 
 ### Your First Code Contribution
@@ -162,7 +162,7 @@ All JavaScript code is linted with [ESLint](https://eslint.org/).
   - Place class properties in the following order:
     - Class methods and properties (methods starting with `static`)
     - Instance methods and properties
-  - Avoid platform-dependent code (e.g. `process`, `Deno`, `window`)
+  - Avoid platform-dependent code (e.g. `process`, `window`)
 
 ### Specs Styleguide
 

@@ -3,7 +3,7 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"test:cf-worker": "vitest",
+		"test:cf-worker": "vitest run",
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {

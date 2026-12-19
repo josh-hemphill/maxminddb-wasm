@@ -1,26 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "cargo"
-    directory: "wasm-deno-maxminddb"
-    schedule:
-      interval: "monthly"
-    assignees:
-      - "josh-hemphill"
-    open-pull-requests-limit: 1
-    allow:
-      - dependency-type: "development"
-    labels:
-      - "cargo"
-      - "dev-dep"
-  - package-ecosystem: "cargo"
-    directory: "wasm-deno-maxminddb"
+    directory: "/"
     schedule:
       interval: "daily"
     assignees:
       - "josh-hemphill"
     open-pull-requests-limit: 1
-    allow:
-      - dependency-type: "production"
     labels:
       - "cargo"
       - "triage"

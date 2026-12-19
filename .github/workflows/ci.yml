@@ -9,30 +9,8 @@ on:
       - beta
       - alpha
       - "*.x"
-    paths:
-      - "**.ts"
-      - ".github/workflows/**.yml"
-      - ".github/actions/**.yml"
-      - "src/**"
-      - "tests/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "*.json"
-      - "*.yaml"
   pull_request:
-    paths:
-      - "**.ts"
-      - ".github/workflows/**.yml"
-      - ".github/actions/**.yml"
-      - "src/**"
-      - "tests/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "*.json"
-      - "*.yaml"
-    types:
-      - opened
-      - synchronize
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -48,17 +26,18 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  RUSTUP_TOOLCHAIN: nightly-2026-09-10
   PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
 
       - name: Setup and cache dependencies
         uses: ./.github/actions/setup-and-cache
@@ -82,13 +61,38 @@ jobs:
             jsr.json
           retention-days: 1
 
-      - uses: browser-actions/setup-chrome@v2
       - name: Install test dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir tests/browser exec playwright install --with-deps chromium
 
-      - name: Test
-        continue-on-error: true
-        run: pnpm test-ci
+      - name: Verify runtimes, Rust and distribution
+        run: |
+          pnpm test-ci
+          pnpm exec tsx scripts/check-tests.ts
+          pnpm check:jsr
+          pnpm check:gates
+
+      - name: Compare WASM against original and immediate bases
+        env:
+          SIZE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          set -o pipefail
+          pnpm check:size | tee sizes.log
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verification-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            sizes.log
+            pnpm-exec-summary.json
+
+      - name: Test optional talc allocator and restore default build
+        run: |
+          sha256sum */index_bg.wasm > default.sha256
+          pnpm check:talc
+          pnpm build
+          sha256sum -c default.sha256
 
       - name: Generate test badges
         run: pnpm exec tsx scripts/make-badges.ts
@@ -110,15 +114,10 @@ jobs:
               body: comment
             });
 
-      - name: git pull
-        run: git pull origin ${{ github.ref }}
       - name: Commit test badges
-        if: github.event.pull_request.number == null && inputs.release == false
+        if: github.event_name == 'push' && github.ref_type == 'branch' && !inputs.release
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
+          branch: ${{ github.ref_name }}
           commit_message: "📝 docs: update test badges [skip ci]"
           file_pattern: '*.svg .github/badges/*.json'
-
-      - name: Test optional talc allocator
-        run: pnpm check:talc
- 

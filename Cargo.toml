@@ -7,7 +7,7 @@ description = "A library that enables the usage of MaxmindDB geoIP databases by 
 license = "MIT"
 repository = "https://github.com/josh-hemphill/maxminddb-wasm"
 homepage = "https://github.com/josh-hemphill/maxminddb-wasm"
-keywords = ["maxminddb", "geoip", "deno", "node", "browser", "wasm"]
+keywords = ["maxminddb", "geoip", "node", "browser", "wasm"]
 categories = ["science", "data"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
