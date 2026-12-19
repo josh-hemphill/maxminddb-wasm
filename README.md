@@ -11,7 +11,6 @@
     <a href="https://jsr.io/@josh-hemphill/maxminddb-wasm"><img src="https://img.shields.io/jsr/v/%40josh-hemphill/maxminddb-wasm?label=JSR&message=JSR&logo=jsr&color=informational&style=flat-square" alt="jsr.io" /></a>
   </p>
   <p>
-    <a href="https://github.com/josh-hemphill/maxminddb-wasm/actions/workflows/ci.yml"><img src=".github/badges/test-deno.svg" alt="Deno Status" /></a>
     <a href="https://github.com/josh-hemphill/maxminddb-wasm/actions/workflows/ci.yml"><img src=".github/badges/test-bun.svg" alt="Bun Status" /></a>
     <a href="https://github.com/josh-hemphill/maxminddb-wasm/actions/workflows/ci.yml"><img src=".github/badges/test-browser.svg" alt="Browser Status" /></a>
     <a href="https://github.com/josh-hemphill/maxminddb-wasm/actions/workflows/ci.yml"><img src=".github/badges/test-cloudflare.svg" alt="Cloudflare Status" /></a>
@@ -27,10 +26,11 @@ Uses the [Rust MaxmindDB library](https://crates.io/crates/maxminddb) to create 
 ### Status
 
   - [x] Node.js
-  - [x] Deno
   - [x] Bun
   - [x] Browser
   - [x] Cloudflare Workers
+
+See the [decoder measurements and trade-offs](docs/performance.md).
 
 ## Installation
 
@@ -42,7 +42,7 @@ npm install maxminddb-wasm
 pnpm add maxminddb-wasm
 ```
 
-### Deno ([jsr](https://jsr.io/docs/introduction))
+### JSR
 
 ```ts
 import { Maxmind } from "jsr:@josh-hemphill/maxminddb-wasm";
@@ -69,20 +69,6 @@ console.log(asnReader.lookup_isp('8.8.8.8'));
 // Country database
 const countryDb = await readFile('./GeoLite2-Country.mmdb');
 console.log(new Maxmind(countryDb).lookup_country('8.8.8.8'));
-```
-
-### Deno
-
-```ts
-import { Maxmind } from "jsr:@josh-hemphill/maxminddb-wasm";
-
-const dbFile = await Deno.readFile('./GeoLite2-City.mmdb');
-const maxmind = new Maxmind(dbFile);
-const result = maxmind.lookup_city('8.8.8.8');
-console.log(result);
-
-const asnDb = await Deno.readFile('./GeoLite2-ASN.mmdb');
-console.log(new Maxmind(asnDb).lookup_isp('8.8.8.8'));
 ```
 
 ### Browser

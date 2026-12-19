@@ -4,8 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"test:browser": "vitest run",
-		"postinstall": "node -e \"try { require.resolve('playwright') && require('child_process').execSync('playwright install chromium --with-deps') } catch(e){}\""
+		"test:browser": "vitest run"
 	},
 	"dependencies": {
 		"maxminddb-wasm": "workspace:*"

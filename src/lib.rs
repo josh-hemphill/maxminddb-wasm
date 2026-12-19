@@ -530,3 +530,36 @@ pub fn run() -> Result<(), JsValue> {
     utils::set_panic_hook();
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn city_reader() -> maxminddb::Reader<Vec<u8>> {
+        let bytes = std::fs::read("tests/.GeoLite2-City-Test.mmdb")
+            .expect("fetch test databases with pnpm exec tsx cli.ts --fetch-test-artifacts");
+        maxminddb::Reader::from_source(bytes).unwrap()
+    }
+
+    #[test]
+    fn sparse_record_retains_network_without_inventing_city() {
+        let db = city_reader();
+        let hit = db.lookup("67.43.156.1".parse().unwrap()).unwrap();
+        assert_eq!(prefix_len(hit.network().unwrap()), 24);
+        let record = hit.decode::<geoip2::City>().unwrap().unwrap();
+        let result = convert_city_response(&record);
+        assert!(result.city.is_none());
+        assert!(result.country.is_some());
+    }
+
+    #[test]
+    fn ipv6_timezone_and_unmapped_address() {
+        let db = city_reader();
+        let hit = db.lookup("2a02:d100::1".parse().unwrap()).unwrap();
+        let record = hit.decode::<geoip2::City>().unwrap().unwrap();
+        let location = convert_city_response(&record).location.unwrap();
+        assert_eq!(location.time_zone.as_deref(), Some("Europe/Warsaw"));
+        let miss = db.lookup("127.0.0.1".parse().unwrap()).unwrap();
+        assert!(miss.decode::<geoip2::City>().unwrap().is_none());
+    }
+}

@@ -193,16 +193,6 @@ importers:
         specifier: 4.131.0
         version: 4.131.0(@cloudflare/workers-types@5.20260911.1)(@types/node@24.13.4)
 
-  tests/deno:
-    dependencies:
-      maxminddb-wasm:
-        specifier: workspace:*
-        version: link:../..
-    optionalDependencies:
-      deno:
-        specifier: 2.9.6
-        version: 2.9.6
-
   tests/node:
     dependencies:
       maxminddb-wasm:
@@ -326,38 +316,6 @@ packages:
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
-
-  '@deno/darwin-arm64@2.9.6':
-    resolution: {integrity: sha512-V8uO1Aolrl/yvdMb5lOtgtigs8YuZBjrOrgviVMiYkQ0swymFfzkae1wZak4Xi24t7vf7d/eiMb/7ryjjVm+tg==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@deno/darwin-x64@2.9.6':
-    resolution: {integrity: sha512-tPi3CWPRdjW1MaWlvWjORE7Ass5SADdWdj1BF1Q1PEdzi+5u/mC5YhmZzniMiPr81PpaFeqjXaLAsfb8lFsZ0Q==}
-    cpu: [x64]
-    os: [darwin]
-
-  '@deno/linux-arm64-glibc@2.9.6':
-    resolution: {integrity: sha512-poqhoH9B3nYloigEMPT5t8HY+wBeiuea1An5Q7fqgJzP0SYmWsoS/oUnWO/pEiA4ofzIBy1Elt/in58xKtxEoQ==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@deno/linux-x64-glibc@2.9.6':
-    resolution: {integrity: sha512-3md4TKLCuzsLDmfOoC5KN7NAZaxSVkMgm64vg6foD00JBADCpYS2/5QqXfzgnP5ZQz3iLP9vBQJtEgc116OAoQ==}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@deno/win32-arm64@2.9.6':
-    resolution: {integrity: sha512-iHSHs89g2Uy6k0bGHmXkgzTIW8WXImYPpvqRRO/zNsK1/N79PcjvAth1TuQatuIALcLdocstPs/PAYtndbfr0A==}
-    cpu: [arm64]
-    os: [win32]
-
-  '@deno/win32-x64@2.9.6':
-    resolution: {integrity: sha512-qRGnmVz/Ea6UWPht/S3xFRK17UZ/ls38DSVfgGB17fpASLxPkksqzWUI/BzL9YYoOknYzfc94mySGyInZu/JXw==}
-    cpu: [x64]
-    os: [win32]
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1591,10 +1549,6 @@ packages:
   defu@6.1.4:
     resolution: {integrity: sha512-mEQCMmwJu317oSz8CwdIOdwf3xMif1ttiM8LTufzc3g6kR+9Pe236twL8j3IYT1F7GfRgGcW6MWxzZjLIkuHIg==}
 
-  deno@2.9.6:
-    resolution: {integrity: sha512-cr16GxYiUeH1juNvFTMOxt99V5QRVmANfy5UsZvE5hjC6P/o4Op/MBbRhLeBOL8WJpV6tr9hb+Kjb1MW0nEoVg==}
-    hasBin: true
-
   destr@2.0.3:
     resolution: {integrity: sha512-2N3BOUU4gYMpTP24s5rF5iP7BDr7uNTCs4ozw3kf/eKfvWSIu93GEBi5m427YoyJoeOzQ5smuu4nNAPGb8idSQ==}
 
@@ -2343,24 +2297,6 @@ snapshots:
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
-
-  '@deno/darwin-arm64@2.9.6':
-    optional: true
-
-  '@deno/darwin-x64@2.9.6':
-    optional: true
-
-  '@deno/linux-arm64-glibc@2.9.6':
-    optional: true
-
-  '@deno/linux-x64-glibc@2.9.6':
-    optional: true
-
-  '@deno/win32-arm64@2.9.6':
-    optional: true
-
-  '@deno/win32-x64@2.9.6':
-    optional: true
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -3249,16 +3185,6 @@ snapshots:
   define-lazy-prop@3.0.0: {}
 
   defu@6.1.4: {}
-
-  deno@2.9.6:
-    optionalDependencies:
-      '@deno/darwin-arm64': 2.9.6
-      '@deno/darwin-x64': 2.9.6
-      '@deno/linux-arm64-glibc': 2.9.6
-      '@deno/linux-x64-glibc': 2.9.6
-      '@deno/win32-arm64': 2.9.6
-      '@deno/win32-x64': 2.9.6
-    optional: true
 
   destr@2.0.3: {}
 

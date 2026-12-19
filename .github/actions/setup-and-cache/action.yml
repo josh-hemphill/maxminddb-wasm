@@ -4,7 +4,7 @@ inputs:
   node-version:
     required: false
     description: Node version for setup-node
-    default: 24.x
+    default: 24.14.0
 
 runs:
   using: composite
@@ -12,7 +12,7 @@ runs:
   steps:
     - name: Setup Rust
       shell: bash
-      run: rustup toolchain install stable --target wasm32-unknown-unknown
+      run: rustup toolchain install nightly-2026-09-10 --profile minimal --target wasm32-unknown-unknown
 
     - name: Resolve wasm-bindgen version
       id: wasm-bindgen

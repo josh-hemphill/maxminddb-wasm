@@ -1,5 +1,5 @@
 import 'zx/globals';
-import { TEST_DATABASE_FILES } from './tests/fixtures.ts';
+import { fetchFixtures } from './scripts/fixtures.ts';
 
 const WASM_BINDGEN_LOCK_PATTERN = /name = "wasm-bindgen"\nversion = "([^"]+)"/;
 
@@ -80,7 +80,8 @@ const profile = cliArgs.profile || 'release';
 
 if (cliArgs['build-rs']) {
 	const featureArgs = cliArgs.features ? ['--features', String(cliArgs.features)] : [];
-	await $`cargo build --lib --${profile} --target wasm32-unknown-unknown ${featureArgs}`;
+	await $`cargo build --locked --lib --${profile} --target wasm32-unknown-unknown ${featureArgs}`;
+	await fs.writeFile("target/wasm-features", cliArgs.features || "default");
 }
 
 if (cliArgs['build-js']) {
@@ -97,29 +98,8 @@ if (cliArgs['build-js']) {
 	--target ${target} ./target/wasm32-unknown-unknown/${profile}/index.wasm \
 	--out-dir ./${targetToDir}`;
 
-	if (target === 'bundler') {
-		const indexJs = await fs.readFile(`./${targetToDir}/index.js`, 'utf-8')
-		const indexJsJSRTypePath = `/* @ts-self-types="./index.d.ts" */
-${indexJs}`
-		await fs.writeFile(`./${targetToDir}/index.js`, indexJsJSRTypePath)
-	}
 }
 
 if (cliArgs['fetch-test-artifacts']) {
-	const workspaceRoot = path.resolve();
-
-	for (const database of TEST_DATABASE_FILES) {
-		const dbFilePath = path.join(workspaceRoot, 'tests', `.${database}`);
-
-		if (fs.existsSync(dbFilePath)) {
-			console.log('DB File', database, 'already exists');
-			continue;
-		}
-
-		const dbFile = await fetch(`https://github.com/maxmind/MaxMind-DB/raw/main/test-data/${database}`)
-			.then(v => v.arrayBuffer())
-			.then(v => new Uint8Array(v));
-
-		await fs.writeFile(dbFilePath, dbFile);
-	}
+	await fetchFixtures();
 }
