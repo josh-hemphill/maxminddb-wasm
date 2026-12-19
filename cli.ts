@@ -97,7 +97,10 @@ if (cliArgs['build-js']) {
 	await $`wasm-bindgen \
 	--target ${target} ./target/wasm32-unknown-unknown/${profile}/index.wasm \
 	--out-dir ./${targetToDir}`;
-
+	// The root package is ESM, but wasm-bindgen's nodejs target uses require().
+	if (target === 'nodejs') {
+		await fs.writeJson('./node/package.json', { type: 'commonjs' });
+	}
 }
 
 if (cliArgs['fetch-test-artifacts']) {
