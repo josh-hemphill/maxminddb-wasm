@@ -24,6 +24,11 @@ try {
 	}
 	const consumerRequire = createRequire(join(root, 'consumer.cjs'))
 	assert.equal(typeof consumerRequire('maxminddb-wasm/node/index.js').Maxmind, 'function')
+	execFileSync(process.execPath, ['--input-type=module', '-e', `
+		import { Maxmind } from 'maxminddb-wasm/node-module/index.js'
+		import assert from 'node:assert/strict'
+		assert.equal(typeof Maxmind, 'function')
+	`], { cwd: root })
 	const source = readFileSync('tests/types/consumer.ts', 'utf8')
 	const entries = { root: '', ...Object.fromEntries(Object.keys(targets).map(name => [name, '/' + name + '/index.js'])) }
 	const files = Object.entries(entries).map(([name, suffix]) => {

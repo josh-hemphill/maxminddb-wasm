@@ -54,7 +54,7 @@ import { Maxmind } from "jsr:@josh-hemphill/maxminddb-wasm";
 
 ```ts
 import { readFile } from 'node:fs/promises';
-import { Maxmind } from 'maxminddb-wasm/node-module';
+import { Maxmind } from 'maxminddb-wasm/node-module/index.js';
 
 const dbFile = await readFile('./GeoLite2-City.mmdb');
 const maxmind = new Maxmind(dbFile);
@@ -74,7 +74,7 @@ console.log(new Maxmind(countryDb).lookup_country('8.8.8.8'));
 ### Browser
 
 ```ts
-import init, { Maxmind } from 'maxminddb-wasm/browser';
+import init, { Maxmind } from 'maxminddb-wasm/browser/index.js';
 
 await init();
 
