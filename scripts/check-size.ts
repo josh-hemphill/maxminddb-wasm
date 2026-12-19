@@ -18,7 +18,7 @@ function measure(dir: string, ref: string): Report {
 		bindgen: run('wasm-bindgen', ['--version'], dir),
 		node: process.version, zlib: process.versions.zlib,
 		pnpm: run('pnpm', ['--version']),
-		ts: run('pnpm', ['--dir', 'tests/cloudflare', 'exec', 'tsc', '-v']),
+		ts: run('pnpm', ['exec', 'tsc', '-v']),
 		flags: process.env.RUSTFLAGS ?? '',
 	}
 	const sizes: Report['sizes'] = {}

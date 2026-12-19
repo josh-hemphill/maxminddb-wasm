@@ -16,6 +16,7 @@
     "build:node-module": "tsx cli.ts --build-js --target experimental-nodejs-module",
     "test": "tsx cli.ts --fetch-test-artifacts && pnpm run -r \"/^test:.*/\"",
     "test-ci": "tsx cli.ts --fetch-test-artifacts && pnpm run --aggregate-output -r --no-bail --report-summary \"/test:.*/\"",
+    "check:types": "tsx scripts/check-types.ts",
     "check:size": "tsx scripts/check-size.ts",
     "check:jsr": "tsx scripts/check-jsr.ts",
     "check:gates": "tsx --test scripts/gates.test.ts",
@@ -52,6 +53,7 @@
 		"changelogithub": "^14.0.0",
 		"recast": "^0.23.11",
 		"tsx": "^4.23.13",
+		"typescript": "5.9.3",
 		"wasm-pack": "^0.15.0",
 		"zx": "^8.8.5"
 	},

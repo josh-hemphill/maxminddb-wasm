@@ -7,7 +7,7 @@ suites cover Node CJS and ESM, Bun, Chromium and Cloudflare workerd. Install
 Chromium with pnpm --dir tests/browser exec playwright install chromium.
 The test runner verifies pinned City, Country and ASN fixture hashes.
 
-For CI parity run pnpm test-ci, cargo test --locked --lib, pnpm check:jsr
+For CI parity run pnpm test-ci, cargo test --locked --lib, pnpm check:types, pnpm check:jsr
 and pnpm check:size before pnpm check:talc. The allocator test rebuilds
 node-module, so run pnpm build again afterwards. Keep the full Git history
 available for size comparisons. This library has no long-running service.

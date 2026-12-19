@@ -1,40 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { LOOKUP_ERRORS, LOOKUP_FIXTURES } from '../fixtures.ts'
+import type { Maxmind as Reader } from '../../bundler/index.js'
 
-type CityLookup = {
-	city?: { names?: Record<string, string> }
-	country?: { iso_code?: string }
-	location?: { time_zone?: string }
-}
-
-type CountryLookup = {
-	continent?: { code?: string }
-	country?: { iso_code?: string }
-}
-
-type IspLookup = {
-	asn?: { as_num?: number; as_organization?: string }
-}
-
-type PrefixLookup = {
-	city: CityLookup
-	prefix_length: number
-}
-
-type IspPrefixLookup = {
-	isp: IspLookup
-	prefix_length: number
-}
-
-export type MaxmindLike = {
-	lookup_city(ip: string): CityLookup
-	lookup_country(ip: string): CountryLookup
-	lookup_isp(ip: string): IspLookup
-	lookup_prefix(ip: string): PrefixLookup
-	lookup_isp_prefix(ip: string): IspPrefixLookup
-	free(): void
-	metadata: { languages?: string[]; database_type?: string }
-}
+export type MaxmindLike = Reader
 
 export type MaxmindCtor = new (db: Uint8Array) => MaxmindLike
 
@@ -51,6 +19,14 @@ export function registerMaxmindTests(
 			expect(result.location?.time_zone).toBe(LOOKUP_FIXTURES.cityIpv6.timeZone)
 		})
 
+		it('preserves nulls and localized names on sparse records', () => {
+			const result = maxmind.lookup_city('67.43.156.1')
+			expect(result.city).toBeNull()
+			expect(result.subdivisions).toBeNull()
+			expect(result.country?.names).not.toBeInstanceOf(Map)
+			expect(result.country?.names?.en).toBe('Bhutan')
+		})
+
 		it('should return city data for IPv4', () => {
 			const result = maxmind.lookup_city(LOOKUP_FIXTURES.cityIpv4.ip)
 			expect(result.country?.iso_code).toBe(LOOKUP_FIXTURES.cityIpv4.countryIso)
@@ -59,7 +35,7 @@ export function registerMaxmindTests(
 		it('lookup_prefix should include prefix length', () => {
 			const result = maxmind.lookup_prefix(LOOKUP_FIXTURES.cityIpv6.ip)
 			expect(result.prefix_length).toBeGreaterThan(0)
-			expect(result.city.location?.time_zone).toBe(LOOKUP_FIXTURES.cityIpv6.timeZone)
+			expect(result.city).toEqual(maxmind.lookup_city(LOOKUP_FIXTURES.cityIpv6.ip))
 		})
 
 		it('lookup_country should work on a city database', () => {
@@ -68,7 +44,8 @@ export function registerMaxmindTests(
 		})
 
 		it('db should have the correct metadata', () => {
-			expect(maxmind.metadata?.languages?.includes('en')).toBe(true)
+			expect(maxmind.metadata.languages).toContain('en')
+			expect(maxmind.metadata.database_type).toBe('GeoLite2-City')
 		})
 
 		it('invalid IP should throw', () => {
@@ -110,7 +87,9 @@ export function registerMaxmindTests(
 
 		it('lookup_isp_prefix should include prefix length', () => {
 			expect(withPrefix.prefix_length).toBeGreaterThan(0)
-			expect(withPrefix.isp.asn?.as_num).toBe(LOOKUP_FIXTURES.asn.asNum)
+			expect(withPrefix.isp).toEqual(result)
+			expect(result.isp).toBeNull()
+			expect(result).not.toHaveProperty('as_num')
 		})
 
 		it('db should expose ASN metadata', () => {

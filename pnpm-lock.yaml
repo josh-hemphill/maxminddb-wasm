@@ -136,6 +136,9 @@ importers:
       tsx:
         specifier: ^4.23.13
         version: 4.23.13
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
       wasm-pack:
         specifier: ^0.15.0
         version: 0.15.0
@@ -183,7 +186,7 @@ importers:
         specifier: 5.20260911.1
         version: 5.20260911.1
       typescript:
-        specifier: ^5.9.3
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
         specifier: 4.1.11
