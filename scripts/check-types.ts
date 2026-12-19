@@ -19,9 +19,11 @@ try {
 	execFileSync('tar', ['-xzf', archive, '--strip-components=1', '-C', pkg])
 	// Consumers get prebuilt WASM and have neither cli.ts nor the Rust build tools.
 	const manifest = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'))
-	for (const hook of ['preinstall', 'install', 'postinstall']) {
+	for (const hook of ['preinstall', 'install', 'postinstall', 'prepare']) {
 		assert.equal(manifest.scripts?.[hook], undefined, `Unexpected consumer hook: ${hook}`)
 	}
+	const consumerRequire = createRequire(join(root, 'consumer.cjs'))
+	assert.equal(typeof consumerRequire('maxminddb-wasm/node/index.js').Maxmind, 'function')
 	const source = readFileSync('tests/types/consumer.ts', 'utf8')
 	const entries = { root: '', ...Object.fromEntries(Object.keys(targets).map(name => [name, '/' + name + '/index.js'])) }
 	const files = Object.entries(entries).map(([name, suffix]) => {

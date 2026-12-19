@@ -1,4 +1,19 @@
 
+# Release [v2.3.0](https://github.com/josh-hemphill/maxminddb-wasm/releases/tag/v2.3.0)
+
+### Features
+
+- Added nullable GeoLite2 City, Country and ASN types and a generic projection type. Existing lookup signatures are unchanged.
+- Added tested Cloudflare Workers and Bun examples with local setup instructions.
+
+### Packaging and compatibility
+
+- Fixed npm installs that tried to run the source build tooling. The CommonJS build now loads with `require('maxminddb-wasm/node/index.js')`.
+- Retired Deno-specific tests and documentation. The JSR bundler entry remains available.
+- Added checks for packed TypeScript declarations, fixture integrity and WASM size across all four builds.
+
+[View changes on GitHub](https://github.com/josh-hemphill/maxminddb-wasm/compare/v2.2.0...v2.3.0)
+
 # Release [v2.2.0](https://github.com/josh-hemphill/maxminddb-wasm/releases/tag/v2.2.0)
 
 ### &nbsp;&nbsp;&nbsp;🚀 Features

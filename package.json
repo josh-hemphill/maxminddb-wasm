@@ -1,6 +1,6 @@
 {
   "name": "maxminddb-wasm",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -9,7 +9,7 @@
   "types": "./bundler/index.d.ts",
   "scripts": {
     "semantic-release": "semantic-release",
-    "build": "tsx cli.ts --build-rs && pnpm run \"/^build:.*/\"",
+    "build": "tsx cli.ts --install-bindgen --build-rs && pnpm run \"/^build:.*/\"",
     "build:node": "tsx cli.ts --build-js --target nodejs",
     "build:browser": "tsx cli.ts --build-js --target web",
     "build:bundler": "tsx cli.ts --build-js --target bundler",
@@ -23,8 +23,7 @@
     "check:gates": "tsx --test scripts/gates.test.ts",
     "check:talc": "tsx cli.ts --fetch-test-artifacts --build-rs --features talc && tsx cli.ts --build-js --target experimental-nodejs-module && pnpm --dir tests/node-module test:node-module && pnpm --dir tests/bun test:bun",
     "release": "tsx scripts/release.ts",
-    "publish-ci": "tsx scripts/publish-ci.ts",
-    "prepare": "tsx cli.ts --install-bindgen"
+    "publish-ci": "tsx scripts/publish-ci.ts"
   },
   "repository": {
     "type": "git",
