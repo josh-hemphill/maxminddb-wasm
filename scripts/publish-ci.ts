@@ -87,12 +87,11 @@ async function publishNpm(
 
 /** Publishes to JSR using OIDC, or JSR_TOKEN when that secret is set. */
 async function publishJsr() {
-	const token = process.env.JSR_TOKEN
-	if (token) {
-		await $`pnpm dlx jsr publish --allow-dirty --token ${token}`
-		return
-	}
-	await $`pnpm dlx jsr publish --allow-dirty`
+	// Actions expands an absent secret to "". The CLI prefers even an empty
+	// JSR_TOKEN over GitHub OIDC. Keep configured tokens out of argv.
+	const env = { ...process.env }
+	if (!env.JSR_TOKEN?.trim()) delete env.JSR_TOKEN
+	await $({ env })`pnpm dlx jsr@0.16.1 publish --allow-dirty`
 }
 
 /** Returns whether this version is already on the npm registry. */
