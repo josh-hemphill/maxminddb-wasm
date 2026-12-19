@@ -1,0 +1,5 @@
+.wrangler/
+worker-configuration.d.ts
+.dev.vars*
+.env*
+*.mmdb

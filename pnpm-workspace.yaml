@@ -1,4 +1,5 @@
 packages:
+  - "examples/*"
   - "tests/cloudflare"
   - "tests/node"
   - "tests/bun"
